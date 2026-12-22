@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DocSheba</string>
+    <string name="hero_title">Trusted Healthcare, Made Simple.</string>
+    <string name="find_doctors">Find Doctors</string>
+    <string name="login">Log In</string>
+    <string name="dashboard">Dashboard</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="role_patient">Patient</string>
+    <string name="role_doctor">Doctor</string>
+    <string name="role_admin">Admin</string>
+    <string name="sign_in">Sign In</string>
+    <string name="book_appointment">Book Appointment</string>
+    <string name="confirm_booking">Confirm Booking</string>
+    <string name="save_prescription">Save Prescription</string>
+    <string name="share_prescription">Share Prescription</string>
+    <string name="logout">Log Out</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+</resources>

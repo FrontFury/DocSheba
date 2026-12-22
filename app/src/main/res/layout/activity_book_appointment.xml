@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView android:id="@+id/tvDoctorInfo" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="18sp" android:textStyle="bold" />
+        <TextView android:id="@+id/tvPatientReadOnly" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" />
+
+        <EditText android:id="@+id/etDate" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:hint="Date (YYYY-MM-DD)" />
+        <EditText android:id="@+id/etSlot" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:hint="Time Slot (e.g. 5:30 PM)" />
+
+        <RadioGroup android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal">
+            <RadioButton android:id="@+id/rbInPerson" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" android:text="In-Person" />
+            <RadioButton android:id="@+id/rbOnline" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:text="Online" />
+        </RadioGroup>
+
+        <EditText android:id="@+id/etSymptoms" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:hint="Symptoms / Note" />
+
+        <Button android:id="@+id/btnConfirmBooking" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/confirm_booking" />
+    </LinearLayout>
+</ScrollView>

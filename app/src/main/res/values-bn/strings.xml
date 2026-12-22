@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ডকসেবা (DocSheba)</string>
+    <string name="hero_title">আস্থাভাজন স্বাস্থ্যসেবা, সহজভাবে।</string>
+    <string name="find_doctors">ডাক্তার খুঁজুন</string>
+    <string name="login">লগইন</string>
+    <string name="dashboard">ড্যাশবোর্ড</string>
+    <string name="email">ইমেইল</string>
+    <string name="password">পাসওয়ার্ড</string>
+    <string name="role_patient">রোগী</string>
+    <string name="role_doctor">ডাক্তার</string>
+    <string name="role_admin">অ্যাডমিন</string>
+    <string name="sign_in">প্রবেশ করুন</string>
+    <string name="book_appointment">অ্যাপয়েন্টমেন্ট বুক করুন</string>
+    <string name="confirm_booking">বুকিং নিশ্চিত করুন</string>
+    <string name="save_prescription">প্রেসক্রিপশন সেভ করুন</string>
+    <string name="share_prescription">প্রেসক্রিপশন শেয়ার করুন</string>
+    <string name="logout">লগআউট</string>
+</resources>
