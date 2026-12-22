@@ -2,14 +2,15 @@ package com.example.docsheba.ui.workspace
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.docsheba.core.network.RetrofitClient
 import com.example.docsheba.core.session.SessionManager
 import com.example.docsheba.data.repository.AppointmentRepository
 import com.example.docsheba.databinding.ActivityDoctorDashboardBinding
+import com.example.docsheba.ui.adapters.AppointmentAdapter
 import com.example.docsheba.ui.auth.SignInActivity
 import com.example.docsheba.ui.prescription.CreatePrescriptionActivity
 import kotlinx.coroutines.launch
@@ -32,16 +33,12 @@ class DoctorDashboardActivity : AppCompatActivity() {
         val repo = AppointmentRepository(RetrofitClient.getApi(this))
         binding.tvDoctorHeader.text = "Doctor: ${session.getName().orEmpty()}"
 
+        binding.lvDoctorAppointments.layoutManager = LinearLayoutManager(this)
+
         lifecycleScope.launch {
             try {
                 val list = repo.doctorAppointments(doctorId)
-                binding.lvDoctorAppointments.adapter = ArrayAdapter(
-                    this@DoctorDashboardActivity,
-                    android.R.layout.simple_list_item_1,
-                    list.map { "${it.patientName ?: it.patientId} | ${it.date} ${it.timeSlot} | ${it.status}" }
-                )
-                binding.lvDoctorAppointments.setOnItemClickListener { _, _, pos, _ ->
-                    val appt = list[pos]
+                binding.lvDoctorAppointments.adapter = AppointmentAdapter(list, isDoctorView = true) { appt ->
                     lifecycleScope.launch {
                         repo.updateStatus(appt._id.orEmpty(), "done")
                         Toast.makeText(this@DoctorDashboardActivity, "Marked Done. Create Prescription", Toast.LENGTH_SHORT).show()

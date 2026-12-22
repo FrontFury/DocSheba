@@ -2,13 +2,14 @@ package com.example.docsheba.ui.workspace
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.docsheba.core.network.RetrofitClient
 import com.example.docsheba.core.session.SessionManager
 import com.example.docsheba.databinding.ActivityAdminDashboardBinding
+import com.example.docsheba.ui.adapters.UserAdapter
 import com.example.docsheba.ui.auth.SignInActivity
 import kotlinx.coroutines.launch
 
@@ -26,17 +27,13 @@ class AdminDashboardActivity : AppCompatActivity() {
             return
         }
 
+        binding.lvUsers.layoutManager = LinearLayoutManager(this)
+
         val api = RetrofitClient.getApi(this)
         lifecycleScope.launch {
             try {
                 val users = api.getUsers()
-                binding.lvUsers.adapter = ArrayAdapter(
-                    this@AdminDashboardActivity,
-                    android.R.layout.simple_list_item_1,
-                    users.map { "${it.email} (${it.role})" }
-                )
-                binding.lvUsers.setOnItemClickListener { _, _, pos, _ ->
-                    val user = users[pos]
+                binding.lvUsers.adapter = UserAdapter(users) { user ->
                     val nextRole = if (user.role == "doctor") "patient" else "doctor"
                     lifecycleScope.launch {
                         api.updateUserRole(user._id.orEmpty(), mapOf("role" to nextRole))

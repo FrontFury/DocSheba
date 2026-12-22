@@ -51,6 +51,26 @@ class MainActivity : AppCompatActivity() {
                 if (currentNight) AppCompatDelegate.MODE_NIGHT_NO else AppCompatDelegate.MODE_NIGHT_YES
             )
         }
+
+        binding.bottomNavigation.selectedItemId = R.id.nav_home
+        binding.bottomNavigation.setOnItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.nav_home -> true
+                R.id.nav_doctors -> {
+                    startActivity(Intent(this, DoctorDirectoryActivity::class.java))
+                    true
+                }
+                R.id.nav_dashboard -> {
+                    if (session.isLoggedIn()) {
+                        startActivity(RoleRouter.dashboardIntent(this, session.getRole()))
+                    } else {
+                        startActivity(Intent(this, SignInActivity::class.java))
+                    }
+                    true
+                }
+                else -> false
+            }
+        }
     }
 
     override fun onResume() {
@@ -60,6 +80,7 @@ class MainActivity : AppCompatActivity() {
         } else {
             getString(R.string.login)
         }
-        binding.btnLangToggle.text = if (session.getLanguage() == "bn") "EN" else "বাং"
+        binding.btnLangToggle.text = if (session.getLanguage() == "bn") "EN" else "EN / বাং"
+        binding.bottomNavigation.selectedItemId = R.id.nav_home
     }
 }

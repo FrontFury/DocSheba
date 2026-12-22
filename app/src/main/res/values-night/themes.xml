@@ -2,8 +2,25 @@
 <resources>
     <style name="Base.Theme.DocSheba" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/doc_primary_dark</item>
+        <item name="colorOnPrimary">#0B192C</item>
+        <item name="colorPrimaryContainer">@color/doc_primary_dark_container</item>
+        <item name="colorOnPrimaryContainer">@color/doc_primary_dark</item>
+        <item name="colorSurface">@color/doc_surface_dark</item>
+        <item name="colorOnSurface">@color/doc_text_dark</item>
+        <item name="colorSurfaceVariant">#1E293B</item>
+        <item name="colorOnSurfaceVariant">@color/doc_text_muted_dark</item>
         <item name="android:windowBackground">@color/doc_bg_dark</item>
         <item name="android:textColor">@color/doc_text_dark</item>
+        <item name="android:textColorSecondary">@color/doc_text_muted_dark</item>
+        <item name="materialCardViewStyle">@style/Widget.DocSheba.CardView</item>
+    </style>
+
+    <style name="Widget.DocSheba.CardView" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">2dp</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="strokeColor">@color/doc_card_stroke_dark</item>
+        <item name="cardBackgroundColor">@color/doc_card_dark</item>
     </style>
 
     <style name="Theme.DocSheba" parent="Base.Theme.DocSheba" />

@@ -1,11 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Primary Brand Colors (Deep Teal & Mint) -->
     <color name="doc_primary">#0F766E</color>
     <color name="doc_primary_dark">#2DD4BF</color>
+    <color name="doc_primary_variant">#0D9488</color>
+    <color name="doc_primary_light_container">#CCFBF1</color>
+    <color name="doc_primary_dark_container">#042F2C</color>
+
+    <!-- Background and Surface Colors -->
     <color name="doc_bg_light">#F8FAFC</color>
-    <color name="doc_text_light">#172033</color>
-    <color name="doc_bg_dark">#020617</color>
-    <color name="doc_text_dark">#F1F5F9</color>
+    <color name="doc_bg_dark">#0B192C</color>
+    <color name="doc_surface_light">#FFFFFF</color>
+    <color name="doc_surface_dark">#132238</color>
     <color name="doc_card_light">#FFFFFF</color>
-    <color name="doc_card_dark">#0F172A</color>
+    <color name="doc_card_dark">#132238</color>
+    <color name="doc_card_stroke_light">#E2E8F0</color>
+    <color name="doc_card_stroke_dark">#1E293B</color>
+
+    <!-- Text Colors -->
+    <color name="doc_text_light">#0F172A</color>
+    <color name="doc_text_dark">#F8FAFC</color>
+    <color name="doc_text_muted_light">#64748B</color>
+    <color name="doc_text_muted_dark">#94A3B8</color>
+
+    <!-- Status & Accent Colors -->
+    <color name="doc_status_pending_bg">#FEF3C7</color>
+    <color name="doc_status_pending_text">#B45309</color>
+    <color name="doc_status_done_bg">#D1FAE5</color>
+    <color name="doc_status_done_text">#047857</color>
+    <color name="doc_badge_online_bg">#E0F2FE</color>
+    <color name="doc_badge_online_text">#0369A1</color>
+    <color name="doc_badge_inperson_bg">#EDE9FE</color>
+    <color name="doc_badge_inperson_text">#6D28D9</color>
+
+    <color name="doc_chip_selected_bg">#0F766E</color>
+    <color name="doc_chip_selected_text">#FFFFFF</color>
+    <color name="doc_chip_unselected_bg">#F1F5F9</color>
+    <color name="doc_chip_unselected_text">#334155</color>
+
+    <color name="doc_star_gold">#F59E0B</color>
+    <color name="doc_accent_red">#EF4444</color>
+    <color name="doc_hero_bg_light">#0F766E</color>
+    <color name="doc_hero_bg_dark">#042F2C</color>
 </resources>

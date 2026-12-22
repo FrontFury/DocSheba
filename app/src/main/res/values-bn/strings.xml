@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">ডকসেবা (DocSheba)</string>
     <string name="hero_title">আস্থাভাজন স্বাস্থ্যসেবা, সহজভাবে।</string>
+    <string name="hero_subtitle">বিশেষজ্ঞ ডাক্তার খুঁজুন, অ্যাপয়েন্টমেন্ট বুক করুন এবং প্রেসক্রিপশন পান।</string>
     <string name="find_doctors">ডাক্তার খুঁজুন</string>
     <string name="login">লগইন</string>
     <string name="dashboard">ড্যাশবোর্ড</string>
@@ -16,4 +17,28 @@
     <string name="save_prescription">প্রেসক্রিপশন সেভ করুন</string>
     <string name="share_prescription">প্রেসক্রিপশন শেয়ার করুন</string>
     <string name="logout">লগআউট</string>
+    <string name="welcome_back">স্বাগতম</string>
+    <string name="sign_in_sub">আপনার ডকসেবা অ্যাকাউন্টে প্রবেশ করুন</string>
+    <string name="select_role">ভূমিকা নির্বাচন করুন</string>
+    <string name="symptom_navigator">উপসর্গ ও বিভাগ নেভিগেটর</string>
+    <string name="body_region">শরীরের অঙ্গ</string>
+    <string name="departments">বিশেষায়িত বিভাগ</string>
+    <string name="available_doctors">উপলব্ধ ডাক্তারগণ</string>
+    <string name="doctor_summary">ডাক্তারের বিবরণ</string>
+    <string name="patient_info">রোগীর বিবরণ</string>
+    <string name="appointment_details">অ্যাপয়েন্টমেন্টের সময়সূচী</string>
+    <string name="date_hint">তারিখ (YYYY-MM-DD)</string>
+    <string name="slot_hint">সময় (যেমন: বিকাল ৫:৩০)</string>
+    <string name="symptoms_hint">উপসর্গ / দেখার কারণ</string>
+    <string name="in_person">সরাসরি (ইন-পার্সন)</string>
+    <string name="online">অনলাইন</string>
+    <string name="prescriptions">প্রেসক্রিপশনসমূহ</string>
+    <string name="appointments">অ্যাপয়েন্টমেন্টসমূহ</string>
+    <string name="user_management">অ্যাডমিন ব্যবহারকারী ব্যবস্থাপনা</string>
+    <string name="medicines_hint">ঔষধের তালিকা (প্রতি লাইনে বা কমা দিয়ে)</string>
+    <string name="instructions_hint">নির্দেশনা / সতর্কতা</string>
+    <string name="follow_up_hint">ফলো-আপ নোট (ঐচ্ছিক)</string>
+    <string name="create_prescription">প্রেসক্রিপশন তৈরি করুন</string>
+    <string name="prescription_details">প্রেসক্রিপশনের বিবরণ</string>
+    <string name="fee">ফি: ৳%s</string>
 </resources>
