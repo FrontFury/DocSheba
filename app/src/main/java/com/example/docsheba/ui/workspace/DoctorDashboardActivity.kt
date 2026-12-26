@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.docsheba.core.network.RetrofitClient
 import com.example.docsheba.core.session.SessionManager
 import com.example.docsheba.data.repository.AppointmentRepository
+import com.example.docsheba.data.repository.FirebaseRealtimeManager
 import com.example.docsheba.databinding.ActivityDoctorDashboardBinding
 import com.example.docsheba.ui.adapters.AppointmentAdapter
 import com.example.docsheba.ui.auth.SignInActivity
@@ -17,6 +18,7 @@ import kotlinx.coroutines.launch
 
 class DoctorDashboardActivity : AppCompatActivity() {
     private lateinit var binding: ActivityDoctorDashboardBinding
+    private val realtimeManager = FirebaseRealtimeManager()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -41,6 +43,7 @@ class DoctorDashboardActivity : AppCompatActivity() {
                 binding.lvDoctorAppointments.adapter = AppointmentAdapter(list, isDoctorView = true) { appt ->
                     lifecycleScope.launch {
                         repo.updateStatus(appt._id.orEmpty(), "done")
+                        realtimeManager.updateChamberQueue(doctorId, currentToken = 1)
                         Toast.makeText(this@DoctorDashboardActivity, "Marked Done. Create Prescription", Toast.LENGTH_SHORT).show()
                         startActivity(
                             Intent(this@DoctorDashboardActivity, CreatePrescriptionActivity::class.java)

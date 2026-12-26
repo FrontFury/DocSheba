@@ -15,13 +15,18 @@ import com.example.docsheba.core.network.RetrofitClient
 import com.example.docsheba.core.network.SignInEmailRequest
 import com.example.docsheba.core.session.SessionManager
 import com.example.docsheba.core.utils.RoleRouter
+import com.example.docsheba.data.repository.FirestoreRepository
 import com.example.docsheba.databinding.ActivitySignInBinding
 import com.example.docsheba.ui.booking.BookAppointmentActivity
+import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.tasks.await
 
 class SignInActivity : AppCompatActivity() {
     private lateinit var binding: ActivitySignInBinding
     private lateinit var session: SessionManager
+    private val firestoreRepo = FirestoreRepository()
+    private val firebaseAuth: FirebaseAuth by lazy { FirebaseAuth.getInstance() }
     private var selectedRole = "patient"
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -69,34 +74,65 @@ class SignInActivity : AppCompatActivity() {
 
             lifecycleScope.launch {
                 try {
-                    val response = RetrofitClient.getApi(this@SignInActivity).signInEmail(
-                        SignInEmailRequest(email = email, password = password)
-                    )
+                    var uid: String? = null
+                    var userEmail: String = email
+                    var userName: String = email.substringBefore("@")
 
-                    val token = response.token
-                    if (token.isNullOrBlank()) {
-                        Toast.makeText(
-                            this@SignInActivity,
-                            "Sign in failed: No auth token received",
-                            Toast.LENGTH_SHORT
-                        ).show()
-                        binding.btnSignIn.isEnabled = true
-                        return@launch
+                    // 1. Firebase Auth Sign-In / Sign-Up
+                    try {
+                        val authResult = firebaseAuth.signInWithEmailAndPassword(email, password).await()
+                        val firebaseUser = authResult.user
+                        uid = firebaseUser?.uid
+                        userEmail = firebaseUser?.email ?: email
+                        userName = firebaseUser?.displayName ?: email.substringBefore("@")
+                    } catch (_: Exception) {
+                        // Sign-in failed; attempt registration
+                        try {
+                            val createResult = firebaseAuth.createUserWithEmailAndPassword(email, password).await()
+                            val newUser = createResult.user
+                            uid = newUser?.uid
+                            userEmail = newUser?.email ?: email
+                            userName = newUser?.displayName ?: email.substringBefore("@")
+                        } catch (_: Exception) {
+                            // If Firebase Auth fails, fallback to server or show clean error
+                        }
                     }
 
-                    val user = response.user
-                    val userId = user?.id?.takeIf { it.isNotBlank() } ?: email
-                    val userEmail = user?.email?.takeIf { it.isNotBlank() } ?: email
-                    val userName = user?.name?.takeIf { it.isNotBlank() } ?: email.substringBefore("@")
-                    val role = user?.role?.takeIf { it.isNotBlank() } ?: selectedRole
+                    // 2. Fetch/Verify User Role in Firestore
+                    var role = selectedRole
+                    if (!uid.isNullOrBlank()) {
+                        val firestoreRole = firestoreRepo.getUserRole(uid)
+                        if (firestoreRole.isNullOrBlank()) {
+                            firestoreRepo.saveUser(uid, userName, userEmail, selectedRole)
+                        } else {
+                            role = firestoreRole
+                        }
+                    }
 
+                    // 3. Fallback / Sync with Backend API
+                    var token = uid.orEmpty()
+                    try {
+                        val apiResponse = RetrofitClient.getApi(this@SignInActivity).signInEmail(
+                            SignInEmailRequest(email = email, password = password)
+                        )
+                        if (!apiResponse.token.isNullOrBlank()) {
+                            token = apiResponse.token
+                            val user = apiResponse.user
+                            if (!user?.id.isNullOrBlank()) uid = user?.id
+                            if (!user?.role.isNullOrBlank()) role = user?.role.orEmpty()
+                        }
+                    } catch (_: Exception) {}
+
+                    val finalUid = uid.takeIf { !it.isNullOrBlank() } ?: email
                     session.saveSession(
-                        token = token,
-                        userId = userId,
+                        token = token.ifBlank { finalUid },
+                        userId = finalUid,
                         email = userEmail,
                         name = userName,
                         role = role
                     )
+
+                    Toast.makeText(this@SignInActivity, "Welcome, $userName", Toast.LENGTH_SHORT).show()
 
                     if (!callbackUrl.isNullOrBlank() && callbackUrl.startsWith("/book-appointment")) {
                         val doctorId = callbackUrl.substringAfter("doctor=", "")
@@ -111,7 +147,7 @@ class SignInActivity : AppCompatActivity() {
                 } catch (e: Exception) {
                     Toast.makeText(
                         this@SignInActivity,
-                        e.localizedMessage ?: "Sign in failed",
+                        e.localizedMessage ?: "Authentication failed",
                         Toast.LENGTH_SHORT
                     ).show()
                     binding.btnSignIn.isEnabled = true

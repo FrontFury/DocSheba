@@ -3,6 +3,7 @@ package com.example.docsheba.core.session
 import android.content.Context
 import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKey
+import com.google.firebase.auth.FirebaseAuth
 
 class SessionManager(context: Context) {
     private val masterKey = MasterKey.Builder(context)
@@ -27,18 +28,36 @@ class SessionManager(context: Context) {
             .apply()
     }
 
-    fun getToken(): String? = prefs.getString("token", null)
-    fun getUserId(): String? = prefs.getString("user_id", null)
-    fun getEmail(): String? = prefs.getString("email", null)
+    fun getToken(): String? {
+        val cachedToken = prefs.getString("token", null)
+        val firebaseToken = FirebaseAuth.getInstance().currentUser?.uid
+        return cachedToken ?: firebaseToken
+    }
+
+    fun getUserId(): String? {
+        val cachedUid = prefs.getString("user_id", null)
+        val firebaseUid = FirebaseAuth.getInstance().currentUser?.uid
+        return firebaseUid ?: cachedUid
+    }
+
+    fun getEmail(): String? {
+        val cachedEmail = prefs.getString("email", null)
+        val firebaseEmail = FirebaseAuth.getInstance().currentUser?.email
+        return firebaseEmail ?: cachedEmail
+    }
+
     fun getName(): String? = prefs.getString("name", null)
     fun getRole(): String = prefs.getString("role", "guest") ?: "guest"
-    fun isLoggedIn(): Boolean = !getToken().isNullOrBlank()
+    fun isLoggedIn(): Boolean = !getToken().isNullOrBlank() || FirebaseAuth.getInstance().currentUser != null
 
     fun setLanguage(lang: String) = prefs.edit().putString("lang", lang).apply()
     fun getLanguage(): String = prefs.getString("lang", "en") ?: "en"
 
     fun clearSession() {
         val lang = getLanguage()
+        try {
+            FirebaseAuth.getInstance().signOut()
+        } catch (_: Exception) {}
         prefs.edit().clear().putString("lang", lang).apply()
     }
 }

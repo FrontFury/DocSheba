@@ -9,17 +9,21 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.docsheba.core.network.RetrofitClient
 import com.example.docsheba.core.session.SessionManager
 import com.example.docsheba.data.repository.AppointmentRepository
+import com.example.docsheba.data.repository.FirebaseRealtimeManager
 import com.example.docsheba.data.repository.PrescriptionRepository
 import com.example.docsheba.databinding.ActivityPatientDashboardBinding
 import com.example.docsheba.ui.adapters.AppointmentAdapter
 import com.example.docsheba.ui.adapters.PrescriptionAdapter
 import com.example.docsheba.ui.auth.SignInActivity
 import com.example.docsheba.ui.prescription.PrescriptionDetailActivity
+import com.google.firebase.database.ValueEventListener
 import com.google.gson.Gson
 import kotlinx.coroutines.launch
 
 class PatientDashboardActivity : AppCompatActivity() {
     private lateinit var binding: ActivityPatientDashboardBinding
+    private val realtimeManager = FirebaseRealtimeManager()
+    private val activeStatusListeners = mutableMapOf<String, ValueEventListener>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -46,6 +50,17 @@ class PatientDashboardActivity : AppCompatActivity() {
                 val appts = apptRepo.patientAppointments(patientId)
                 binding.lvAppointments.adapter = AppointmentAdapter(appts, isDoctorView = false)
 
+                // Attach Realtime DB listeners for active appointment status badges
+                appts.forEach { appt ->
+                    val id = appt._id.orEmpty()
+                    if (id.isNotBlank() && !activeStatusListeners.containsKey(id)) {
+                        val listener = realtimeManager.listenToAppointmentStatus(id) { _ ->
+                            // Live status sync callback
+                        }
+                        activeStatusListeners[id] = listener
+                    }
+                }
+
                 val prescriptions = rxRepo.patientPrescriptions(patientId)
                 binding.lvPrescriptions.adapter = PrescriptionAdapter(prescriptions) { rx ->
                     val json = Gson().toJson(rx)
@@ -64,5 +79,14 @@ class PatientDashboardActivity : AppCompatActivity() {
             startActivity(Intent(this, SignInActivity::class.java))
             finishAffinity()
         }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        // Clean up Realtime DB listeners to prevent memory leaks
+        activeStatusListeners.forEach { (id, listener) ->
+            realtimeManager.removeStatusListener(id, listener)
+        }
+        activeStatusListeners.clear()
     }
 }

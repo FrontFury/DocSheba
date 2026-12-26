@@ -8,6 +8,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.docsheba.core.network.RetrofitClient
 import com.example.docsheba.core.session.SessionManager
+import com.example.docsheba.data.repository.FirestoreRepository
 import com.example.docsheba.databinding.ActivityAdminDashboardBinding
 import com.example.docsheba.ui.adapters.UserAdapter
 import com.example.docsheba.ui.auth.SignInActivity
@@ -15,6 +16,7 @@ import kotlinx.coroutines.launch
 
 class AdminDashboardActivity : AppCompatActivity() {
     private lateinit var binding: ActivityAdminDashboardBinding
+    private val firestoreRepo = FirestoreRepository()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -32,11 +34,25 @@ class AdminDashboardActivity : AppCompatActivity() {
         val api = RetrofitClient.getApi(this)
         lifecycleScope.launch {
             try {
-                val users = api.getUsers()
+                var users = try {
+                    firestoreRepo.getAllUsers()
+                } catch (_: Exception) {
+                    emptyList()
+                }
+
+                if (users.isEmpty()) {
+                    users = api.getUsers()
+                }
+
                 binding.lvUsers.adapter = UserAdapter(users) { user ->
                     val nextRole = if (user.role == "doctor") "patient" else "doctor"
                     lifecycleScope.launch {
-                        api.updateUserRole(user._id.orEmpty(), mapOf("role" to nextRole))
+                        try {
+                            firestoreRepo.updateUserRole(user._id.orEmpty(), nextRole)
+                        } catch (_: Exception) {}
+                        try {
+                            api.updateUserRole(user._id.orEmpty(), mapOf("role" to nextRole))
+                        } catch (_: Exception) {}
                         Toast.makeText(this@AdminDashboardActivity, "Role -> $nextRole", Toast.LENGTH_SHORT).show()
                     }
                 }

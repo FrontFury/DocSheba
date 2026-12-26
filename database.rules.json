@@ -1,0 +1,22 @@
+{
+  "rules": {
+    "queues": {
+      "$doctorId": {
+        ".read": true,
+        ".write": "auth != null"
+      }
+    },
+    "appointmentStatus": {
+      "$appointmentId": {
+        ".read": "auth != null",
+        ".write": "auth != null"
+      }
+    },
+    "notifications": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null"
+      }
+    }
+  }
+}
