@@ -19,6 +19,8 @@ import com.example.docsheba.data.repository.FirestoreRepository
 import com.example.docsheba.databinding.ActivitySignInBinding
 import com.example.docsheba.ui.booking.BookAppointmentActivity
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
+import com.google.firebase.auth.FirebaseAuthInvalidUserException
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 
@@ -28,6 +30,7 @@ class SignInActivity : AppCompatActivity() {
     private val firestoreRepo = FirestoreRepository()
     private val firebaseAuth: FirebaseAuth by lazy { FirebaseAuth.getInstance() }
     private var selectedRole = "patient"
+    private var callbackUrl: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -35,12 +38,7 @@ class SignInActivity : AppCompatActivity() {
         setContentView(binding.root)
         session = SessionManager(this)
 
-        val callbackUrl = intent.getStringExtra("callbackUrl")
-        if (!callbackUrl.isNullOrBlank()) {
-            binding.cardCallbackBanner.visibility = View.VISIBLE
-        } else {
-            binding.cardCallbackBanner.visibility = View.GONE
-        }
+        handleIntentExtras(intent)
 
         binding.btnBack.setOnClickListener {
             finish()
@@ -59,6 +57,15 @@ class SignInActivity : AppCompatActivity() {
             )
         }
 
+        binding.tvCreateAccount.setOnClickListener {
+            val intent = Intent(this, SignUpActivity::class.java).apply {
+                if (!callbackUrl.isNullOrBlank()) {
+                    putExtra("callbackUrl", callbackUrl)
+                }
+            }
+            startActivity(intent)
+        }
+
         setupRoleSegmentedControl()
 
         binding.btnSignIn.setOnClickListener {
@@ -66,7 +73,7 @@ class SignInActivity : AppCompatActivity() {
             val password = binding.etPassword.text?.toString().orEmpty()
 
             if (email.isBlank() || password.isBlank()) {
-                Toast.makeText(this, "Email and password required", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.email_and_password_required), Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
@@ -74,42 +81,23 @@ class SignInActivity : AppCompatActivity() {
 
             lifecycleScope.launch {
                 try {
-                    var uid: String? = null
-                    var userEmail: String = email
-                    var userName: String = email.substringBefore("@")
+                    // 1. Strict Firebase Auth Sign-In ONLY (No auto account creation on failure)
+                    val authResult = firebaseAuth.signInWithEmailAndPassword(email, password).await()
+                    val firebaseUser = authResult.user
+                    val uid = firebaseUser?.uid
+                    val userEmail = firebaseUser?.email ?: email
+                    val userName = firebaseUser?.displayName ?: email.substringBefore("@")
 
-                    // 1. Firebase Auth Sign-In / Sign-Up
-                    try {
-                        val authResult = firebaseAuth.signInWithEmailAndPassword(email, password).await()
-                        val firebaseUser = authResult.user
-                        uid = firebaseUser?.uid
-                        userEmail = firebaseUser?.email ?: email
-                        userName = firebaseUser?.displayName ?: email.substringBefore("@")
-                    } catch (_: Exception) {
-                        // Sign-in failed; attempt registration
-                        try {
-                            val createResult = firebaseAuth.createUserWithEmailAndPassword(email, password).await()
-                            val newUser = createResult.user
-                            uid = newUser?.uid
-                            userEmail = newUser?.email ?: email
-                            userName = newUser?.displayName ?: email.substringBefore("@")
-                        } catch (_: Exception) {
-                            // If Firebase Auth fails, fallback to server or show clean error
-                        }
-                    }
-
-                    // 2. Fetch/Verify User Role in Firestore
+                    // 2. Fetch User Role from Firestore (read only, do not auto-create)
                     var role = selectedRole
                     if (!uid.isNullOrBlank()) {
                         val firestoreRole = firestoreRepo.getUserRole(uid)
-                        if (firestoreRole.isNullOrBlank()) {
-                            firestoreRepo.saveUser(uid, userName, userEmail, selectedRole)
-                        } else {
+                        if (!firestoreRole.isNullOrBlank()) {
                             role = firestoreRole
                         }
                     }
 
-                    // 3. Fallback / Sync with Backend API
+                    // 3. Optional Sync with Backend API
                     var token = uid.orEmpty()
                     try {
                         val apiResponse = RetrofitClient.getApi(this@SignInActivity).signInEmail(
@@ -118,8 +106,7 @@ class SignInActivity : AppCompatActivity() {
                         if (!apiResponse.token.isNullOrBlank()) {
                             token = apiResponse.token
                             val user = apiResponse.user
-                            if (!user?.id.isNullOrBlank()) uid = user?.id
-                            if (!user?.role.isNullOrBlank()) role = user?.role.orEmpty()
+                            if (user?.role?.isNotBlank() == true) role = user.role
                         }
                     } catch (_: Exception) {}
 
@@ -132,10 +119,14 @@ class SignInActivity : AppCompatActivity() {
                         role = role
                     )
 
-                    Toast.makeText(this@SignInActivity, "Welcome, $userName", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        this@SignInActivity,
+                        getString(R.string.welcome_user, userName),
+                        Toast.LENGTH_SHORT
+                    ).show()
 
-                    if (!callbackUrl.isNullOrBlank() && callbackUrl.startsWith("/book-appointment")) {
-                        val doctorId = callbackUrl.substringAfter("doctor=", "")
+                    if (!callbackUrl.isNullOrBlank() && callbackUrl!!.startsWith("/book-appointment")) {
+                        val doctorId = callbackUrl!!.substringAfter("doctor=", "")
                         startActivity(
                             Intent(this@SignInActivity, BookAppointmentActivity::class.java)
                                 .putExtra("doctor_id", doctorId)
@@ -145,14 +136,40 @@ class SignInActivity : AppCompatActivity() {
                     }
                     finish()
                 } catch (e: Exception) {
+                    val errorMsg = when (e) {
+                        is FirebaseAuthInvalidUserException -> getString(R.string.account_not_found)
+                        is FirebaseAuthInvalidCredentialsException -> getString(R.string.invalid_credentials)
+                        else -> e.localizedMessage ?: getString(R.string.sign_in_failed)
+                    }
                     Toast.makeText(
                         this@SignInActivity,
-                        e.localizedMessage ?: "Authentication failed",
-                        Toast.LENGTH_SHORT
+                        errorMsg,
+                        Toast.LENGTH_LONG
                     ).show()
                     binding.btnSignIn.isEnabled = true
                 }
             }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleIntentExtras(intent)
+    }
+
+    private fun handleIntentExtras(intent: Intent) {
+        callbackUrl = intent.getStringExtra("callbackUrl")
+        if (!callbackUrl.isNullOrBlank()) {
+            binding.cardCallbackBanner.visibility = View.VISIBLE
+        } else {
+            binding.cardCallbackBanner.visibility = View.GONE
+        }
+
+        val registeredEmail = intent.getStringExtra("registered_email")
+        if (!registeredEmail.isNullOrBlank()) {
+            binding.etEmail.setText(registeredEmail)
+            binding.etPassword.requestFocus()
         }
     }
 

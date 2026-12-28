@@ -40,6 +40,9 @@ interface ApiService {
     @GET("user")
     suspend fun getUsers(): List<UserRoleDto>
 
+    @POST("user")
+    suspend fun createUser(@Body body: Map<String, String>): Map<String, Any>
+
     @PATCH("user/{id}/role")
     suspend fun updateUserRole(
         @Path("id") id: String,

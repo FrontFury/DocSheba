@@ -12,6 +12,27 @@
     <string name="role_doctor">Doctor</string>
     <string name="role_admin">Admin</string>
     <string name="sign_in">Sign In</string>
+    <string name="sign_up">Create Account</string>
+    <string name="sign_up_title">Join DocSheba</string>
+    <string name="sign_up_sub">Create your portal account to get started.</string>
+    <string name="full_name">Full Name</string>
+    <string name="confirm_password">Confirm Password</string>
+    <string name="already_have_account">Already have an account? Sign In</string>
+    <string name="passwords_do_not_match">Passwords do not match</string>
+    <string name="password_too_short">Password must be at least 6 characters</string>
+    <string name="invalid_email">Please enter a valid email address</string>
+    <string name="account_created_success">Account created. Please sign in.</string>
+    <string name="sign_up_as">Register as</string>
+    <string name="sign_in_as">Sign in as</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="new_to_docsheba">New to DocSheba? Create patient account</string>
+    <string name="full_name_required">Full name is required</string>
+    <string name="email_and_password_required">Email and password are required</string>
+    <string name="invalid_credentials">Invalid email or password</string>
+    <string name="account_not_found">No account found with this email</string>
+    <string name="sign_in_failed">Sign-in failed</string>
+    <string name="sign_up_failed">Registration failed</string>
+    <string name="welcome_user">Welcome, %s</string>
     <string name="book_appointment">Book Appointment</string>
     <string name="confirm_booking">Confirm Booking</string>
     <string name="save_prescription">Save Prescription</string>
@@ -41,6 +62,4 @@
     <string name="create_prescription">Create Prescription</string>
     <string name="prescription_details">Prescription Details</string>
     <string name="fee">Fee: ৳%s</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>
