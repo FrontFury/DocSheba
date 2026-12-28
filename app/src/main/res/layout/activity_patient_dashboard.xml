@@ -24,10 +24,12 @@
             android:paddingEnd="16dp">
 
             <ImageView
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:contentDescription="@null"
-                android:src="@drawable/ic_docsheba_logo" />
+                android:layout_width="110dp"
+                android:layout_height="28dp"
+                android:adjustViewBounds="true"
+                android:contentDescription="@string/app_name"
+                android:scaleType="fitStart"
+                android:src="@drawable/nav_banner" />
 
             <TextView
                 android:id="@+id/tvPatientHeader"
@@ -35,6 +37,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
                 android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:singleLine="true"
                 android:textColor="?android:attr/textColor"
                 android:textSize="18sp"
                 android:textStyle="bold"

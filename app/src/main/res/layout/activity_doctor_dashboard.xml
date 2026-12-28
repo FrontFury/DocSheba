@@ -24,20 +24,13 @@
             android:paddingEnd="12dp">
 
             <ImageView
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:contentDescription="@null"
-                android:src="@drawable/ic_docsheba_logo" />
-
-            <TextView
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
+                android:layout_height="32dp"
                 android:layout_weight="1"
-                android:text="@string/app_name"
-                android:textColor="?android:attr/textColor"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+                android:adjustViewBounds="true"
+                android:contentDescription="@string/app_name"
+                android:scaleType="fitStart"
+                android:src="@drawable/nav_banner" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnLangToggle"

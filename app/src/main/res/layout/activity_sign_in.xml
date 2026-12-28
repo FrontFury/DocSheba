@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
     android:orientation="vertical">
 
     <!-- Top Toolbar Header -->
@@ -80,12 +81,13 @@
             android:orientation="vertical"
             android:padding="24dp">
 
-            <!-- Logo Header -->
+            <!-- Full Color Brand Logo Graphic Header -->
             <ImageView
-                android:layout_width="52dp"
-                android:layout_height="52dp"
-                android:contentDescription="@null"
-                android:src="@drawable/ic_docsheba_logo" />
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:contentDescription="@string/app_name"
+                android:scaleType="fitCenter"
+                android:src="@drawable/just_logo" />
 
             <TextView
                 android:layout_width="wrap_content"
