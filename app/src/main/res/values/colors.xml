@@ -17,6 +17,10 @@
     <color name="doc_card_stroke_light">#E2E8F0</color>
     <color name="doc_card_stroke_dark">#1E293B</color>
 
+    <!-- Pill Container Colors -->
+    <color name="doc_pill_bg">#F1F5F9</color>
+    <color name="doc_pill_stroke">#E2E8F0</color>
+
     <!-- Text Colors -->
     <color name="doc_text_light">#0F172A</color>
     <color name="doc_text_dark">#F8FAFC</color>

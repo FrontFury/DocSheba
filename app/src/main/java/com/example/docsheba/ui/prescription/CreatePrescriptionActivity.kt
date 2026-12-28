@@ -1,13 +1,11 @@
 package com.example.docsheba.ui.prescription
 
-import android.content.Context
 import android.content.Intent
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.pdf.PdfDocument
 import android.os.Bundle
-import android.print.PrintAttributes
 import android.print.PrintManager
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -178,7 +176,7 @@ class CreatePrescriptionActivity : AppCompatActivity() {
             pdfDoc.close()
 
             Toast.makeText(this, "PDF saved: ${file.name}", Toast.LENGTH_LONG).show()
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             Toast.makeText(this, "Failed to generate PDF", Toast.LENGTH_SHORT).show()
         }
     }

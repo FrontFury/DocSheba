@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="doc_pill_bg">#1E293B</color>
+    <color name="doc_pill_stroke">#334155</color>
+    <color name="doc_status_pending_bg">#362502</color>
+    <color name="doc_status_pending_text">#FCD34D</color>
+    <color name="doc_status_done_bg">#064E3B</color>
+    <color name="doc_status_done_text">#6EE7B7</color>
+    <color name="doc_badge_online_bg">#075985</color>
+    <color name="doc_badge_online_text">#7DD3FC</color>
+    <color name="doc_badge_inperson_bg">#581C87</color>
+    <color name="doc_badge_inperson_text">#C4B5FD</color>
+</resources>

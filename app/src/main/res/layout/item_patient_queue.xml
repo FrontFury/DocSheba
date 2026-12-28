@@ -41,7 +41,7 @@
                 android:background="@drawable/bg_wait_badge"
                 android:paddingHorizontal="10dp"
                 android:paddingVertical="4dp"
-                android:textColor="#047857"
+                android:textColor="@color/doc_status_done_text"
                 android:textSize="11sp"
                 android:textStyle="bold"
                 tools:text="In Chamber" />

@@ -76,7 +76,7 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- Doctor Header Card (Matching Screen 6) -->
+            <!-- Doctor Header Card -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -124,13 +124,13 @@
                         android:paddingHorizontal="12dp"
                         android:paddingVertical="5dp"
                         android:text="Doctor"
-                        android:textColor="#047857"
+                        android:textColor="@color/doc_status_done_text"
                         android:textSize="12sp"
                         android:textStyle="bold" />
                 </RelativeLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Stat Cards Row (Screen 6) -->
+            <!-- Stat Cards Row -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -232,7 +232,7 @@
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <!-- Doctor Bottom Navigation Bar matching Screen 6 -->
+    <!-- Doctor Bottom Navigation Bar -->
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNavigation"
         android:layout_width="match_parent"
